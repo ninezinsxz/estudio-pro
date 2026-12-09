@@ -2,12 +2,13 @@
 // Valida a estrutura do plugin: manifestos JSON, frontmatter de agentes, skills e comandos, e referências citadas.
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const raiz = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const erros = [];
 const fm = (arquivo) => {
-  const txt = fs.readFileSync(arquivo, "utf8");
-  const m = /^---\n([\s\S]*?)\n---\n/.exec(txt);
+  const txt = fs.readFileSync(arquivo, "utf8").replace(/\r\n/g, "\n");
+  const m =/^---\n([\s\S]*?)\n---\n/.exec(txt);
   if (!m) { erros.push(`${arquivo}: sem frontmatter`); return {}; }
   for (const l of m[1].split("\n")) {
     const v = l.slice(l.indexOf(":") + 1).trim();
