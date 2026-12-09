@@ -27,18 +27,24 @@ Leia `references/regras-de-engajamento.md`. Resumo:
 | OWASP Top 10 Web — como testar e corrigir | `references/owasp-web.md` |
 | OWASP API Security Top 10 | `references/owasp-api.md` |
 | Autenticação, sessão, JWT, OAuth, senhas | `references/autenticacao-e-sessao.md` |
+| Formas alternativas de login (bypass) e backdoors | `references/bypass-e-backdoor.md` |
+| Vazamento e exposição de dados (clientes e do próprio site) | `references/vazamento-de-dados.md` |
 | Headers, CSP, CORS, TLS, cookies, nuvem | `references/headers-e-infra.md` |
 | Apps mobile — OWASP MASVS | `references/mobile-masvs.md` |
 | Revisão de código e supply chain | `references/codigo-e-dependencias.md` |
 | Modelo de relatório | `references/modelo-de-relatorio.md` |
 
-## 3. Script passivo: `scripts/checar-headers.mjs`
-Faz poucas requisições GET/OPTIONS e avalia headers de segurança, cookies, redirecionamento HTTPS,
-CORS refletido, exposição de versão e arquivos sensíveis comuns (`/.env`, `/.git/config`…).
+## 3. Scripts passivos
+- `scripts/checar-headers.mjs` — headers de segurança, cookies, redirecionamento HTTPS, CORS refletido,
+  exposição de versão e arquivos sensíveis comuns (`/.env`, `/.git/config`…).
+- `scripts/checar-exposicao.mjs` — segredos no bundle do cliente, source maps expostos, dados sensíveis no
+  HTML inicial (SSR), documentação de API pública, GraphQL introspection e caminhos vazados em robots/sitemap.
+  Nunca imprime segredos inteiros nem dados reais.
 ```bash
 node <caminho-da-skill>/scripts/checar-headers.mjs https://staging.meusite.com.br [--json]
+node <caminho-da-skill>/scripts/checar-exposicao.mjs https://staging.meusite.com.br [--json]
 ```
-Não é intrusivo, mas ainda assim só rode em sites seus.
+Não são intrusivos, mas ainda assim só rode em sites seus.
 
 ## 4. Ferramentas (use as instaladas/permitidas no ambiente)
 - **Código/segredos**: Semgrep, CodeQL, ESLint security plugins, gitleaks/trufflehog, `npm audit`, OSV-Scanner, Trivy.

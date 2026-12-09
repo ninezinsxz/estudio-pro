@@ -15,18 +15,22 @@ distribuir tarefas aos agentes especialistas, revisar o que eles entregam e cons
 | Equipe | Líder | Especialistas |
 |---|---|---|
 | **Criação & Design** | `diretor-criativo` | `pesquisador-ux`, `designer-ui`, `arquiteto-design-system`, `designer-motion`, `designer-interacao`, `dev-criativo-webgl`, `redator-ux`, `designer-apps-mobile` |
+| **Pesquisa de Referências** | `curador-referencias` | `analista-interacoes` |
 | **Engenharia** | `engenheiro-frontend` | `engenheiro-performance`, `especialista-seo` |
 | **Qualidade (QA)** | `lider-qa` | `cacador-de-bugs`, `auditor-acessibilidade`, `testador-responsivo`, `engenheiro-testes-e2e`, `revisor-visual` |
-| **Segurança** | `lider-seguranca` | `pentester-web`, `pentester-api`, `auditor-autenticacao`, `revisor-codigo-seguro`, `auditor-dependencias`, `auditor-infra-headers`, `auditor-seguranca-mobile` |
+| **Segurança** | `lider-seguranca` | `pentester-web`, `pentester-api`, `auditor-autenticacao`, `caca-vazamento-dados`, `revisor-codigo-seguro`, `auditor-dependencias`, `auditor-infra-headers`, `auditor-seguranca-mobile` |
 
 Base de conhecimento compartilhada (leia sob demanda, não tudo de uma vez):
 
 - Skill `design-premium` → tipografia, cor, grid, motion, catálogo de efeitos com código, WebGL,
   interações, UX, design system, apps mobile, conversão.
+- Skill `referencias-web` → onde encontrar os melhores sites do mundo, como analisar suas interações
+  e a biblioteca de padrões-assinatura (scroll/mouse/motion/3D) mapeada para implementação.
 - Skill `qa-auditoria` → checklists de qualidade, WCAG 2.2, Core Web Vitals, SEO técnico e o
   script `varredura.mjs` (Playwright) que caça erros em todas as páginas e larguras.
-- Skill `seguranca-ofensiva` → regras de engajamento, OWASP Web/API/Mobile, autenticação,
-  headers/infra, modelo de relatório e o script `checar-headers.mjs`.
+- Skill `seguranca-ofensiva` → regras de engajamento, OWASP Web/API/Mobile, autenticação, bypass de
+  login e backdoors, vazamento/exposição de dados, headers/infra, modelo de relatório e os scripts
+  `checar-headers.mjs` e `checar-exposicao.mjs`.
 
 ## 2. Como hierarquizar (agentes e subagentes)
 
@@ -67,21 +71,34 @@ Em paralelo: `cacador-de-bugs`, `auditor-acessibilidade`, `engenheiro-performanc
 `testador-responsivo`, `especialista-seo`, `revisor-visual`, `pesquisador-ux` (heurísticas).
 Depois `lider-qa` consolida num relatório priorizado (P0 → P3).
 
-### D. Segurança / teste de ataque no próprio site
+### D. Segurança / teste de ataque no próprio site (encontrar TODAS as brechas)
 1. `lider-seguranca` confirma **escopo e autorização** (regras de engajamento) e faz a modelagem de ameaças.
-2. Em paralelo: `revisor-codigo-seguro`, `auditor-dependencias`, `auditor-infra-headers`.
-3. Depois, com ambiente de teste/staging autorizado: `pentester-web`, `pentester-api`, `auditor-autenticacao`
-   (e `auditor-seguranca-mobile` se houver app).
-4. `lider-seguranca` consolida: vulnerabilidades com severidade (CVSS), prova, impacto e correção.
+2. Em paralelo (estático/passivo): `revisor-codigo-seguro`, `auditor-dependencias`, `auditor-infra-headers`,
+   `caca-vazamento-dados` (segredos no cliente, source maps, dados expostos, com `checar-exposicao.mjs`).
+3. Depois, com ambiente de teste/staging autorizado e contas de teste: `pentester-web`, `pentester-api`,
+   `auditor-autenticacao` (formas alternativas de login / bypass e backdoors), `caca-vazamento-dados` (IDOR,
+   RLS/Firestore, APIs que entregam demais), e `auditor-seguranca-mobile` se houver app.
+4. `lider-seguranca` consolida: vulnerabilidades com severidade (CVSS), prova mínima (sem dados reais),
+   impacto (inclusive LGPD) e correção. Cobre explicitamente: bypass de autenticação, backdoors e vazamento
+   de dados de clientes e do próprio site/app.
 
 ### E. Efeito / animação específica (“quero aquele efeito do site X”)
 `designer-motion` ou `dev-criativo-webgl` descreve a mecânica do efeito (sem copiar assets/marca do
 site de referência), escolhe a técnica mais leve que entrega o resultado e implementa com fallback
-para `prefers-reduced-motion` e dispositivos fracos.
+para `prefers-reduced-motion` e dispositivos fracos. Se o usuário quer “algo como o site da empresa X”
+ou pede referências, passe antes pelo Pipeline G.
 
 ### F. App mobile (iOS/Android/React Native/Flutter)
 `pesquisador-ux` → `designer-apps-mobile` → `arquiteto-design-system` → implementação →
 `testador-responsivo` (dispositivos) + `auditor-acessibilidade` + `auditor-seguranca-mobile`.
+
+### G. Pesquisar os melhores sites do mundo e trazer as interações para o projeto
+1. `curador-referencias` pesquisa e seleciona 6–12 sites/apps de referência (prêmios, galerias, grandes
+   empresas e estúdios) relevantes ao objetivo, com um “moodboard técnico” (por que é bom, o que extrair, stack provável).
+2. `analista-interacoes` faz a engenharia reversa **da mecânica** (scroll, mouse, motion, transições, 3D) e
+   traduz cada efeito em especificação implementável, mapeada para a `biblioteca-de-padroes` e para a stack do projeto.
+3. Implementação com `designer-motion` / `designer-interacao` / `dev-criativo-webgl` / `engenheiro-frontend`,
+   adaptando à **identidade própria** (sem copiar marca, texto, arte ou código). Depois, QA e performance.
 
 ## 4. Padrão de qualidade “estúdio caro” (não negociável)
 

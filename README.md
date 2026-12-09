@@ -7,24 +7,27 @@ O padrão de acabamento é o dos estúdios premiados que mais cobram no mundo.
 | Equipe | Líder | Especialistas |
 |---|---|---|
 | 🎨 **Criação & Design** | `diretor-criativo` | `pesquisador-ux` · `designer-ui` · `arquiteto-design-system` · `designer-motion` · `designer-interacao` · `dev-criativo-webgl` · `redator-ux` · `designer-apps-mobile` |
+| 🔎 **Pesquisa de Referências** | `curador-referencias` | `analista-interacoes` |
 | 🛠️ **Engenharia** | `engenheiro-frontend` | `engenheiro-performance` · `especialista-seo` |
 | ✅ **Qualidade (QA)** | `lider-qa` | `cacador-de-bugs` · `auditor-acessibilidade` · `testador-responsivo` · `engenheiro-testes-e2e` · `revisor-visual` |
-| 🛡️ **Segurança** | `lider-seguranca` | `pentester-web` · `pentester-api` · `auditor-autenticacao` · `revisor-codigo-seguro` · `auditor-dependencias` · `auditor-infra-headers` · `auditor-seguranca-mobile` |
+| 🛡️ **Segurança** | `lider-seguranca` | `pentester-web` · `pentester-api` · `auditor-autenticacao` · `caca-vazamento-dados` · `revisor-codigo-seguro` · `auditor-dependencias` · `auditor-infra-headers` · `auditor-seguranca-mobile` |
 
 ## O que vem dentro
 
 ```
 estudio-pro/
 ├── .claude-plugin/          manifesto do plugin + marketplace
-├── agents/                  26 agentes (um arquivo .md cada)
-├── commands/                7 comandos: novo-site, redesign, auditoria, pentest, efeito, revisar-design, app-mobile
+├── agents/                  29 agentes (um arquivo .md cada)
+├── commands/                8 comandos: novo-site, redesign, auditoria, pentest, efeito, revisar-design, app-mobile, referencias
 ├── skills/
 │   ├── estudio/             ORQUESTRADOR: equipes, pipelines, padrão de qualidade, formato de entrega
 │   ├── design-premium/      base de conhecimento de design (12 referências com código)
 │   │   └── references/      anatomia de site premium, tipografia, cor e luz, grid, motion, catálogo de 26 efeitos,
 │   │                        interações, WebGL/shaders, UX e heurísticas, design system, apps mobile, conversão e copy
+│   ├── referencias-web/     onde achar os melhores sites, como analisar interações, biblioteca de padrões, ética
 │   ├── qa-auditoria/        checklists, WCAG 2.2, Core Web Vitals, SEO, testes + scripts/varredura.mjs
-│   └── seguranca-ofensiva/  regras de engajamento, OWASP Web/API/Mobile, auth, headers + scripts/checar-headers.mjs
+│   └── seguranca-ofensiva/  regras de engajamento, OWASP Web/API/Mobile, auth, bypass/backdoor, vazamento de dados,
+│                            headers + scripts/checar-headers.mjs e scripts/checar-exposicao.mjs
 ├── scripts/validar.mjs      valida a estrutura do plugin
 └── instalar.sh              instalação sem o sistema de plugins
 ```
@@ -59,10 +62,11 @@ Para atualizar: `git pull` e rode `./instalar.sh` de novo (ou `/plugin update`, 
 | `/novo-site <descrição>` | Pesquisa → rotas criativas (você escolhe) → design system → UI → motion → código → QA → segurança |
 | `/redesign <página ou URL>` | Diagnóstico com screenshots → nova direção → redesenho sem perder funcionalidades |
 | `/auditoria <URL local>` | Bugs, acessibilidade, responsividade, performance, SEO e visual em paralelo → relatório P0–P3 |
-| `/pentest <alvo próprio>` | Escopo → revisão de código → dependências → headers → testes de ataque autorizados → relatório CVSS |
+| `/pentest <alvo próprio>` | Todas as brechas: código → dependências → headers → exposição de dados → login alternativo/bypass, backdoors e vazamento (clientes e do próprio site) → relatório CVSS |
 | `/efeito <efeito>` | Cria uma animação, efeito ou interação específica com fallback acessível |
 | `/revisar-design <URL ou imagem>` | Crítica com notas e correções priorizadas |
 | `/app-mobile <app ou fluxo>` | Fluxo e telas de app iOS/Android/React Native/Flutter com padrões nativos |
+| `/referencias <objetivo>` | Pesquisa os melhores sites do mundo e traz as interações (scroll, mouse, motion, 3D) como plano para implementar no seu projeto |
 
 ### Com linguagem natural
 A skill `estudio` é acionada automaticamente quando o pedido é de design, site, app, animação, teste ou segurança:
@@ -71,6 +75,8 @@ A skill `estudio` é acionada automaticamente quando o pedido é de design, site
 - “Quero aquele efeito de texto que aparece linha por linha quando rola a página.”
 - “Procura todos os erros do meu site rodando em localhost:3000.”
 - “Faz um teste de segurança no meu app em staging: IDOR, XSS, autenticação e headers.”
+- “Acha os melhores sites de e-commerce do mundo e traz as interações de scroll para o meu.”
+- “Vê se tem como entrar no meu app de outra forma e se vaza dado de cliente — testa em staging.”
 - “Usa o `designer-motion` para coreografar a entrada da home.”
 
 ### Scripts que você pode rodar direto
@@ -80,6 +86,9 @@ node skills/qa-auditoria/scripts/varredura.mjs http://localhost:3000 --saida ./r
 
 # Checagem passiva de segurança: headers, CSP, cookies, CORS, HTTPS, arquivos sensíveis expostos
 node skills/seguranca-ofensiva/scripts/checar-headers.mjs https://staging.meusite.com.br
+
+# Checagem passiva de vazamento: segredos no bundle, source maps, dados no HTML inicial, GraphQL introspection
+node skills/seguranca-ofensiva/scripts/checar-exposicao.mjs https://staging.meusite.com.br
 ```
 A varredura precisa do Playwright (`npm i -D playwright && npx playwright install chromium`). A checagem de headers usa só Node 18+.
 
