@@ -1,0 +1,10 @@
+{
+  "name": "estudio-pro",
+  "version": "1.0.0",
+  "description": "Estúdio completo para sites, websites e apps: direção de arte, UI/UX, design system, motion, efeitos WebGL, interações, QA, acessibilidade, performance, SEO e segurança ofensiva/defensiva — com 26 agentes especialistas coordenados por equipes.",
+  "author": {
+    "name": "ninezinsxz"
+  },
+  "repository": "https://github.com/ninezinsxz/estudio-pro",
+  "keywords": ["design", "ui", "ux", "motion", "animacao", "webgl", "qa", "acessibilidade", "performance", "seguranca", "pentest", "apps"]
+}
