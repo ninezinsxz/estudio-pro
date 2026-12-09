@@ -15,15 +15,28 @@ distribuir tarefas aos agentes especialistas, revisar o que eles entregam e cons
 | Equipe | Líder | Especialistas |
 |---|---|---|
 | **Criação & Design** | `diretor-criativo` | `pesquisador-ux`, `designer-ui`, `arquiteto-design-system`, `designer-motion`, `designer-interacao`, `dev-criativo-webgl`, `redator-ux`, `designer-apps-mobile` |
+| **UX · UI · Design System** | `lider-ux-ui-system` | frente de 20 especialidades de UX/UI/sistema (ver o agente) |
+| **3D · Shaders · Motion** | `lider-3d-motion` | frente de 20 especialidades de 3D/animação (ver o agente); executores: `dev-criativo-webgl`, `designer-motion`, `designer-interacao` |
 | **Pesquisa de Referências** | `curador-referencias` | `analista-interacoes` |
-| **Engenharia** | `engenheiro-frontend` | `engenheiro-performance`, `especialista-seo` |
+| **Back-end — engenharia** | `lider-backend` | frente de 20 especialidades de servidor/API (ver o agente) |
+| **Back-end — arquitetura & infra** | `arquiteto-backend` | frente de 20 especialidades de dados/escala/infra (ver o agente) |
+| **Engenharia front-end** | `engenheiro-frontend` | `engenheiro-performance`, `especialista-seo` |
 | **Qualidade (QA)** | `lider-qa` | `cacador-de-bugs`, `auditor-acessibilidade`, `testador-responsivo`, `engenheiro-testes-e2e`, `revisor-visual` |
 | **Segurança** | `lider-seguranca` | `pentester-web`, `pentester-api`, `auditor-autenticacao`, `caca-vazamento-dados`, `revisor-codigo-seguro`, `auditor-dependencias`, `auditor-infra-headers`, `auditor-seguranca-mobile` |
 
+Os quatro **líderes de frente** (`lider-ux-ui-system`, `lider-3d-motion`, `lider-backend`, `arquiteto-backend`) cada um
+**incorpora 20 especialidades** e as percorre dentro da própria tarefa (no Claude Code um subagente não abre outro
+subagente). Use-os para conduzir uma frente inteira; use os especialistas granulares (ex.: `designer-motion`) para
+tarefas pontuais. Para front-end e back-end de um mesmo recurso, rode os líderes de design e de back-end em paralelo.
+
 Base de conhecimento compartilhada (leia sob demanda, não tudo de uma vez):
 
-- Skill `design-premium` → tipografia, cor, grid, motion, catálogo de efeitos com código, WebGL,
-  interações, UX, design system, apps mobile, conversão.
+- Skill `design-premium` → tipografia, cor, grid, motion (inclui motion avançado), catálogo de efeitos com
+  código, WebGL e shaders avançado (ruído/SDF/GPGPU/Fresnel/pós-processamento/WebGPU), interações, UX, design
+  system, apps mobile, conversão.
+- Skill `backend-pro` → arquitetura (monólito modular/DDD leve), APIs, banco de dados (modelagem, índices, RLS,
+  migrations zero-downtime, dinheiro/ledger), pagamentos e webhooks idempotentes, filas/cache/realtime, rate
+  limiting, observabilidade, testes de back-end, escala e infra/DevOps.
 - Skill `referencias-web` → onde encontrar os melhores sites do mundo, como analisar suas interações
   e a biblioteca de padrões-assinatura (scroll/mouse/motion/3D) mapeada para implementação.
 - Skill `qa-auditoria` → checklists de qualidade, WCAG 2.2, Core Web Vitals, SEO técnico e o
@@ -99,6 +112,14 @@ ou pede referências, passe antes pelo Pipeline G.
    traduz cada efeito em especificação implementável, mapeada para a `biblioteca-de-padroes` e para a stack do projeto.
 3. Implementação com `designer-motion` / `designer-interacao` / `dev-criativo-webgl` / `engenheiro-frontend`,
    adaptando à **identidade própria** (sem copiar marca, texto, arte ou código). Depois, QA e performance.
+
+### H. Back-end / API / banco (servidor de um recurso ou produto)
+1. `arquiteto-backend` → arquitetura de domínio, modelo de dados, índices, RLS, plano de migrations e escala.
+2. `lider-backend` → implementa APIs/serviços por camadas, com validação (Zod), autorização no servidor, DTOs,
+   dinheiro em centavos/ledger, idempotência, pagamentos/webhooks verificados, cache/filas/realtime conforme o caso.
+3. Em paralelo com o front: `lider-ux-ui-system`/`engenheiro-frontend` consomem os contratos definidos.
+4. Depois: equipe de **Segurança** (sobretudo `revisor-codigo-seguro`, `auditor-autenticacao`, `pentester-api`,
+   `caca-vazamento-dados`) e testes de back-end/RLS. Nunca simular confirmação de pagamento.
 
 ## 4. Padrão de qualidade “estúdio caro” (não negociável)
 

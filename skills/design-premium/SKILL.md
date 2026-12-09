@@ -16,7 +16,9 @@ Esta skill é a biblioteca do estúdio. **Leia só a referência que a tarefa pe
 | Princípios de animação, easing, coreografia, ferramentas | `references/motion-e-animacao.md` |
 | Receitas de efeitos com código pronto | `references/catalogo-de-efeitos.md` |
 | Hover, cursor, drag, gestos, feedback, estados | `references/interacoes.md` |
-| Three.js, React Three Fiber, shaders, WebGPU | `references/webgl-3d-shaders.md` |
+| Three.js, React Three Fiber, shaders, WebGPU (base) | `references/webgl-3d-shaders.md` |
+| Shaders e 3D avançado (ruído, SDF, GPGPU, Fresnel, pós-processamento, WebGPU/TSL) | `references/shaders-avancado.md` |
+| Motion avançado (coreografia, timelines, física, transição de página) | `references/motion-avancado.md` |
 | Pesquisa, heurísticas, arquitetura de informação, fluxos | `references/ux-pesquisa-e-heuristicas.md` |
 | Tokens, componentes, temas, Tailwind | `references/design-system-e-tokens.md` |
 | iOS (HIG), Android (Material 3), React Native, Flutter | `references/apps-mobile.md` |

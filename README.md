@@ -7,21 +7,28 @@ O padrão de acabamento é o dos estúdios premiados que mais cobram no mundo.
 | Equipe | Líder | Especialistas |
 |---|---|---|
 | 🎨 **Criação & Design** | `diretor-criativo` | `pesquisador-ux` · `designer-ui` · `arquiteto-design-system` · `designer-motion` · `designer-interacao` · `dev-criativo-webgl` · `redator-ux` · `designer-apps-mobile` |
+| 🧩 **UX · UI · Design System** | `lider-ux-ui-system` | frente de 20 especialidades de UX/UI/sistema |
+| 🎞️ **3D · Shaders · Motion** | `lider-3d-motion` | frente de 20 especialidades de 3D/animação |
 | 🔎 **Pesquisa de Referências** | `curador-referencias` | `analista-interacoes` |
-| 🛠️ **Engenharia** | `engenheiro-frontend` | `engenheiro-performance` · `especialista-seo` |
+| ⚙️ **Back-end — engenharia** | `lider-backend` | frente de 20 especialidades de servidor/API |
+| 🗄️ **Back-end — arquitetura & infra** | `arquiteto-backend` | frente de 20 especialidades de dados/escala/infra |
+| 🛠️ **Engenharia front-end** | `engenheiro-frontend` | `engenheiro-performance` · `especialista-seo` |
 | ✅ **Qualidade (QA)** | `lider-qa` | `cacador-de-bugs` · `auditor-acessibilidade` · `testador-responsivo` · `engenheiro-testes-e2e` · `revisor-visual` |
 | 🛡️ **Segurança** | `lider-seguranca` | `pentester-web` · `pentester-api` · `auditor-autenticacao` · `caca-vazamento-dados` · `revisor-codigo-seguro` · `auditor-dependencias` · `auditor-infra-headers` · `auditor-seguranca-mobile` |
+
+> Os quatro **líderes de frente** (`lider-ux-ui-system`, `lider-3d-motion`, `lider-backend`, `arquiteto-backend`) cada um incorpora **20 especialidades** e as percorre na própria tarefa — no Claude Code um subagente não abre outro subagente, então essa é a forma real de ter "um agente com 20 subagentes". A sessão principal despacha os líderes e, quando a tarefa é pontual, os especialistas granulares.
 
 ## O que vem dentro
 
 ```
 estudio-pro/
 ├── .claude-plugin/          manifesto do plugin + marketplace
-├── agents/                  29 agentes (um arquivo .md cada)
+├── agents/                  33 agentes (inclui 4 líderes de frente com 20 especialidades cada)
 ├── commands/                8 comandos: novo-site, redesign, auditoria, pentest, efeito, revisar-design, app-mobile, referencias
 ├── skills/
 │   ├── estudio/             ORQUESTRADOR: equipes, pipelines, padrão de qualidade, formato de entrega
-│   ├── design-premium/      base de conhecimento de design (12 referências com código)
+│   ├── design-premium/      base de design (14 referências, inclui shaders e motion avançado)
+│   ├── backend-pro/         back-end: arquitetura, APIs, banco/RLS, pagamentos, filas, observabilidade, escala
 │   │   └── references/      anatomia de site premium, tipografia, cor e luz, grid, motion, catálogo de 26 efeitos,
 │   │                        interações, WebGL/shaders, UX e heurísticas, design system, apps mobile, conversão e copy
 │   ├── referencias-web/     onde achar os melhores sites, como analisar interações, biblioteca de padrões, ética
