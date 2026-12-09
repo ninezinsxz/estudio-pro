@@ -44,4 +44,5 @@ Esta skill é a biblioteca do estúdio. **Leia só a referência que a tarefa pe
 - Todo efeito tem **fallback**: `prefers-reduced-motion`, sem JS, GPU fraca, conexão lenta.
 - Anime só `transform`, `opacity`, `filter` e `clip-path` sempre que possível (compositor da GPU).
 - Teste em **375 px, 768 px, 1440 px** e num celular Android médio real ou emulado (CPU 4× mais lenta).
+- **Estilo da casa (obrigatório)**: botões com efeito glass (tipo expo-glass-effect) e barra principal fixa no topo, com acessibilidade e contraste — ver `skills/sem-cara-de-ia/references/estilo-da-casa.md`.
 - Não copie: inspire-se na **mecânica** e no nível de acabamento, crie identidade própria.

@@ -18,6 +18,8 @@ distribuir tarefas aos agentes especialistas, revisar o que eles entregam e cons
 | **UX · UI · Design System** | `lider-ux-ui-system` | frente de 20 especialidades de UX/UI/sistema (ver o agente) |
 | **3D · Shaders · Motion** | `lider-3d-motion` | frente de 20 especialidades de 3D/animação (ver o agente); executores: `dev-criativo-webgl`, `designer-motion`, `designer-interacao` |
 | **Pesquisa de Referências** | `curador-referencias` | `analista-interacoes` |
+| **Autenticidade (sem cara de IA)** | `detector-ia` + `refinador-anti-ia` | detecta o visual genérico de IA e refaz até ficar autêntico |
+| **Projeto sob medida** | `briefing-extrator` + `construtor-sob-medida` | do briefing/referência (Instagram/site antigo) ao site+app pronto |
 | **Back-end — engenharia** | `lider-backend` | frente de 20 especialidades de servidor/API (ver o agente) |
 | **Back-end — arquitetura & infra** | `arquiteto-backend` | frente de 20 especialidades de dados/escala/infra (ver o agente) |
 | **Engenharia front-end** | `engenheiro-frontend` | `engenheiro-performance`, `especialista-seo` |
@@ -39,6 +41,9 @@ Base de conhecimento compartilhada (leia sob demanda, não tudo de uma vez):
   limiting, observabilidade, testes de back-end, escala e infra/DevOps.
 - Skill `referencias-web` → onde encontrar os melhores sites do mundo, como analisar suas interações
   e a biblioteca de padrões-assinatura (scroll/mouse/motion/3D) mapeada para implementação.
+- Skill `sem-cara-de-ia` → do briefing/referência (Instagram, site antigo) ao projeto sob medida; sinais de
+  "cara de IA" e como corrigir; **estilo da casa** (botões glass tipo expo-glass-effect + barra fixa no topo);
+  e o script `detectar-ia.mjs`.
 - Skill `qa-auditoria` → checklists de qualidade, WCAG 2.2, Core Web Vitals, SEO técnico e o
   script `varredura.mjs` (Playwright) que caça erros em todas as páginas e larguras.
 - Skill `seguranca-ofensiva` → regras de engajamento, OWASP Web/API/Mobile, autenticação, bypass de
@@ -113,6 +118,18 @@ ou pede referências, passe antes pelo Pipeline G.
 3. Implementação com `designer-motion` / `designer-interacao` / `dev-criativo-webgl` / `engenheiro-frontend`,
    adaptando à **identidade própria** (sem copiar marca, texto, arte ou código). Depois, QA e performance.
 
+### I. Projeto sob medida a partir de um pedido/referência ("quero um site/app de academia")
+1. `briefing-extrator`: extrai conteúdo, marca e dados **reais** do que o usuário mandou (descrição, Instagram, site antigo);
+   monta o briefing e a lista de pendências. Pergunte o que faltar — nunca invente.
+2. `diretor-criativo` (conceito) + `redator-ux` (conteúdo real) → `construtor-sob-medida` coordena a construção com
+   `lider-ux-ui-system`, `lider-3d-motion`, `engenheiro-frontend`, `lider-backend`/`arquiteto-backend` e `designer-apps-mobile`.
+3. **Estilo da casa obrigatório** (botões glass + barra fixa no topo).
+4. **Antes de entregar**: `detector-ia` (deve dar BAIXO) → se tiver cara de IA, `refinador-anti-ia` refaz. Depois QA e segurança.
+
+### J. Tirar a "cara de IA" de um site/app existente
+`detector-ia` diagnostica (com `detectar-ia.mjs` + screenshots) → `refinador-anti-ia` refaz pelos sinais de maior peso
+(conceito, paleta, tipografia, conteúdo real, assinatura, detalhe) → rodar `detectar-ia.mjs` de novo (alvo: risco BAIXO).
+
 ### H. Back-end / API / banco (servidor de um recurso ou produto)
 1. `arquiteto-backend` → arquitetura de domínio, modelo de dados, índices, RLS, plano de migrations e escala.
 2. `lider-backend` → implementa APIs/serviços por camadas, com validação (Zod), autorização no servidor, DTOs,
@@ -133,6 +150,8 @@ ou pede referências, passe antes pelo Pipeline G.
 - **Acessível por padrão**: WCAG 2.2 AA, foco visível, teclado, leitores de tela, `prefers-reduced-motion`.
 - **Seguro por padrão**: validação no servidor, headers, CSP, sem segredos no cliente.
 - **Honestidade**: nunca inventar depoimentos, números ou clientes. Placeholder fica marcado como placeholder.
+- **Estilo da casa (obrigatório)**: botões com efeito glass (tipo expo-glass-effect) e barra principal fixa no topo, com acessibilidade/contraste e fallback (ver skill `sem-cara-de-ia`).
+- **Nunca com cara de IA**: conceito, conteúdo real, tipografia/paleta próprias, assinatura e detalhe. Rode o `detector-ia` antes de entregar.
 - **Originalidade**: referências inspiram mecânicas e qualidade; nunca copiar marca, textos,
   ilustrações ou layout idêntico de terceiros.
 - **Respeite o projeto**: antes de criar, leia o `CLAUDE.md`, a stack, os componentes e tokens

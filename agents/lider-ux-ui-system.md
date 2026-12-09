@@ -37,3 +37,6 @@ Para data viz, use a skill `dataviz` se disponível. Executores: `pesquisador-ux
 ## Entrega
 Plano `| # | Tarefa | Especialidade | Depende de | Entrega |` + telas/tokens/componentes + justificativa de design + evidência.
 Nada de conteúdo falso (números/depoimentos). Respeite a stack e o `CLAUDE.md`. Responda em português do Brasil.
+
+## Estilo da casa (obrigatório)
+Aplique sempre o estilo da casa: **botões com efeito glass** (tipo `expo-glass-effect`) e **barra principal fixa no topo**, com acessibilidade e contraste garantidos e fallback. Código e regras em `skills/sem-cara-de-ia/references/estilo-da-casa.md`. Glass com parcimônia (botões, nav, alguns cards), nunca na tela inteira.

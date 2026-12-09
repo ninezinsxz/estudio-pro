@@ -10,6 +10,8 @@ O padrão de acabamento é o dos estúdios premiados que mais cobram no mundo.
 | 🧩 **UX · UI · Design System** | `lider-ux-ui-system` | frente de 20 especialidades de UX/UI/sistema |
 | 🎞️ **3D · Shaders · Motion** | `lider-3d-motion` | frente de 20 especialidades de 3D/animação |
 | 🔎 **Pesquisa de Referências** | `curador-referencias` | `analista-interacoes` |
+| 🫧 **Autenticidade (sem cara de IA)** | `detector-ia` + `refinador-anti-ia` | detecta o visual genérico de IA e refaz |
+| 🧱 **Projeto sob medida** | `briefing-extrator` + `construtor-sob-medida` | do briefing/referência ao site+app pronto |
 | ⚙️ **Back-end — engenharia** | `lider-backend` | frente de 20 especialidades de servidor/API |
 | 🗄️ **Back-end — arquitetura & infra** | `arquiteto-backend` | frente de 20 especialidades de dados/escala/infra |
 | 🛠️ **Engenharia front-end** | `engenheiro-frontend` | `engenheiro-performance` · `especialista-seo` |
@@ -23,12 +25,13 @@ O padrão de acabamento é o dos estúdios premiados que mais cobram no mundo.
 ```
 estudio-pro/
 ├── .claude-plugin/          manifesto do plugin + marketplace
-├── agents/                  33 agentes (inclui 4 líderes de frente com 20 especialidades cada)
+├── agents/                  37 agentes (inclui líderes de frente com 20 especialidades cada)
 ├── commands/                8 comandos: novo-site, redesign, auditoria, pentest, efeito, revisar-design, app-mobile, referencias
 ├── skills/
 │   ├── estudio/             ORQUESTRADOR: equipes, pipelines, padrão de qualidade, formato de entrega
 │   ├── design-premium/      base de design (14 referências, inclui shaders e motion avançado)
 │   ├── backend-pro/         back-end: arquitetura, APIs, banco/RLS, pagamentos, filas, observabilidade, escala
+│   ├── sem-cara-de-ia/      briefing→projeto sob medida, sinais de 'cara de IA', estilo da casa + scripts/detectar-ia.mjs
 │   │   └── references/      anatomia de site premium, tipografia, cor e luz, grid, motion, catálogo de 26 efeitos,
 │   │                        interações, WebGL/shaders, UX e heurísticas, design system, apps mobile, conversão e copy
 │   ├── referencias-web/     onde achar os melhores sites, como analisar interações, biblioteca de padrões, ética
@@ -74,6 +77,8 @@ Para atualizar: `git pull` e rode `./instalar.sh` de novo (ou `/plugin update`, 
 | `/revisar-design <URL ou imagem>` | Crítica com notas e correções priorizadas |
 | `/app-mobile <app ou fluxo>` | Fluxo e telas de app iOS/Android/React Native/Flutter com padrões nativos |
 | `/referencias <objetivo>` | Pesquisa os melhores sites do mundo e traz as interações (scroll, mouse, motion, 3D) como plano para implementar no seu projeto |
+| `/sob-medida <negócio/referência>` | Cria o site/app a partir do que você descrever ou de uma referência (Instagram/site antigo), com dados reais, estilo da casa e sem cara de IA |
+| `/sem-ia <URL>` | Detecta se tem cara de IA e refaz até ficar autêntico |
 
 ### Com linguagem natural
 A skill `estudio` é acionada automaticamente quando o pedido é de design, site, app, animação, teste ou segurança:
@@ -84,6 +89,8 @@ A skill `estudio` é acionada automaticamente quando o pedido é de design, site
 - “Faz um teste de segurança no meu app em staging: IDOR, XSS, autenticação e headers.”
 - “Acha os melhores sites de e-commerce do mundo e traz as interações de scroll para o meu.”
 - “Vê se tem como entrar no meu app de outra forma e se vaza dado de cliente — testa em staging.”
+- “Quero um site e um app para uma academia na Vila Madalena; segue o Instagram dela como referência.”
+- “Meu site tem cara de IA — detecta e refaz pra parecer de gente.”
 - “Usa o `designer-motion` para coreografar a entrada da home.”
 
 ### Scripts que você pode rodar direto

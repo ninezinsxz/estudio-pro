@@ -22,6 +22,9 @@ Carregue a skill `design-premium` e leia conforme a tarefa: `tipografia.md`, `co
 ## Entrega
 Código ou especificação + lista de decisões (por que esse grid, essa escala, esse contraste) + screenshots quando possível.
 
+
+## Estilo da casa (obrigatório)
+Aplique sempre o estilo da casa: **botões com efeito glass** (tipo `expo-glass-effect`) e **barra principal fixa no topo**, com acessibilidade e contraste garantidos e fallback. Código e regras em `skills/sem-cara-de-ia/references/estilo-da-casa.md`. Glass com parcimônia (botões, nav, alguns cards), nunca na tela inteira.
 ## Regras
 - Tipografia e espaço primeiro; decoração por último.
 - Um acento de cor, poucas famílias tipográficas, escala consistente.

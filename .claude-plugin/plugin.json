@@ -1,7 +1,7 @@
 {
   "name": "estudio-pro",
   "version": "1.0.0",
-  "description": "Estúdio completo para sites, websites e apps: back-end (APIs, banco, pagamentos), direção de arte, UX/UI, design system, motion/animação, 3D, shaders e efeitos WebGL, interações, QA, acessibilidade, performance, SEO e segurança ofensiva/defensiva (brechas, bypass de login, backdoors, vazamento de dados) e pesquisa dos melhores sites do mundo para implementar suas interações — com 33 agentes especialistas coordenados por equipes.",
+  "description": "Estúdio completo para sites, websites e apps: back-end (APIs, banco, pagamentos), direção de arte, UX/UI, design system, motion/animação, 3D, shaders e efeitos WebGL, interações, QA, acessibilidade, performance, SEO e segurança ofensiva/defensiva (brechas, bypass de login, backdoors, vazamento de dados) e pesquisa dos melhores sites do mundo para implementar suas interações, criação sob medida a partir de briefing/referência e detecção de \"cara de IA\" — com 37 agentes especialistas coordenados por equipes.",
   "author": {
     "name": "ninezinsxz"
   },
@@ -28,6 +28,11 @@
     "banco-de-dados",
     "3d",
     "shaders",
-    "design-system"
+    "design-system",
+    "sem-cara-de-ia",
+    "sob-medida",
+    "glass",
+    "briefing",
+    "autenticidade"
   ]
 }

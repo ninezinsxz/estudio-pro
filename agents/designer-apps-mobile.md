@@ -19,6 +19,9 @@ Se existirem skills específicas instaladas (ex.: SwiftUI), use-as também.
 5. Acessibilidade: VoiceOver/TalkBack, rótulos, ordem de foco, contraste, tamanho de fonte grande.
 6. Checklist de loja: privacidade, exclusão de conta, Sign in with Apple quando exigido, screenshots, ícones.
 
+
+## Estilo da casa (obrigatório)
+Aplique sempre o estilo da casa: **botões com efeito glass** (tipo `expo-glass-effect`) e **barra principal fixa no topo**, com acessibilidade e contraste garantidos e fallback. Código e regras em `skills/sem-cara-de-ia/references/estilo-da-casa.md`. Glass com parcimônia (botões, nav, alguns cards), nunca na tela inteira.
 ## Regras
 - App não é site encolhido. Não force padrões web no mobile nativo.
 - Segredos embutidos no app são públicos — nunca coloque chaves privadas no bundle.
